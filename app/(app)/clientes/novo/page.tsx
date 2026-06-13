@@ -1,10 +1,8 @@
 "use client"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import Link from "next/link"
 
 export default function NovoClientePage() {
   const router = useRouter()
@@ -42,22 +40,39 @@ export default function NovoClientePage() {
 
   return (
     <div className="p-8 max-w-xl">
-      <h1 className="text-3xl font-black mb-1">Novo Cliente</h1>
-      <p className="text-gray-500 font-mono text-sm mb-8">/// cadastrar novo cliente</p>
+      <Link href="/clientes" className="font-mono text-xs text-[#111]/40 hover:text-[#111] mb-6 block">
+        ← VOLTAR
+      </Link>
+      <h1 className="text-3xl font-black text-[#111] mb-1">Novo Cliente</h1>
+      <p className="font-mono text-xs text-[#111]/40 mb-8">/// cadastrar novo cliente</p>
 
-      <form onSubmit={handleSubmit} className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+      <form onSubmit={handleSubmit} className="bg-white border border-[#111]/10 p-6 space-y-5">
         <div>
-          <Label>Razão Social *</Label>
-          <Input name="razaoSocial" required />
+          <label className="font-mono text-xs text-[#111]/50 uppercase tracking-wider block mb-1">
+            Razão Social *
+          </label>
+          <input
+            name="razaoSocial"
+            required
+            className="w-full border border-[#111]/20 text-[#111] font-mono text-sm px-3 py-2 outline-none focus:border-[#111] transition-colors bg-transparent"
+          />
         </div>
         <div>
-          <Label>CNPJ</Label>
-          <Input name="cnpj" placeholder="00.000.000/0001-00" />
+          <label className="font-mono text-xs text-[#111]/50 uppercase tracking-wider block mb-1">
+            CNPJ
+          </label>
+          <input
+            name="cnpj"
+            placeholder="00.000.000/0001-00"
+            className="w-full border border-[#111]/20 text-[#111] font-mono text-sm px-3 py-2 outline-none focus:border-[#111] transition-colors bg-transparent placeholder:text-[#111]/20"
+          />
         </div>
         <div>
-          <Label>Regime Tributário *</Label>
+          <label className="font-mono text-xs text-[#111]/50 uppercase tracking-wider block mb-1">
+            Regime Tributário *
+          </label>
           <Select onValueChange={(v) => setRegime((v as string) ?? "")}>
-            <SelectTrigger>
+            <SelectTrigger className="font-mono text-sm border-[#111]/20 focus:border-[#111]">
               <SelectValue placeholder="Selecionar..." />
             </SelectTrigger>
             <SelectContent>
@@ -69,21 +84,43 @@ export default function NovoClientePage() {
           </Select>
         </div>
         <div>
-          <Label>E-mail</Label>
-          <Input name="email" type="email" />
+          <label className="font-mono text-xs text-[#111]/50 uppercase tracking-wider block mb-1">
+            E-mail
+          </label>
+          <input
+            name="email"
+            type="email"
+            className="w-full border border-[#111]/20 text-[#111] font-mono text-sm px-3 py-2 outline-none focus:border-[#111] transition-colors bg-transparent"
+          />
         </div>
         <div>
-          <Label>Telefone / WhatsApp</Label>
-          <Input name="telefone" placeholder="+55 11 99999-9999" />
+          <label className="font-mono text-xs text-[#111]/50 uppercase tracking-wider block mb-1">
+            Telefone / WhatsApp
+          </label>
+          <input
+            name="telefone"
+            placeholder="+55 11 99999-9999"
+            className="w-full border border-[#111]/20 text-[#111] font-mono text-sm px-3 py-2 outline-none focus:border-[#111] transition-colors bg-transparent placeholder:text-[#111]/20"
+          />
         </div>
-        {error && <p className="text-sm text-red-500">{error}</p>}
+        {error && (
+          <p className="font-mono text-xs text-red-500 bg-red-50 px-3 py-2">/// {error}</p>
+        )}
         <div className="flex gap-3 pt-2">
-          <Button type="submit" className="bg-black text-white font-mono" disabled={loading}>
+          <button
+            type="submit"
+            disabled={loading}
+            className="bg-[#111] text-white font-mono text-xs font-bold px-6 py-3 hover:bg-[#333] transition-colors disabled:opacity-50"
+          >
             {loading ? "SALVANDO..." : "SALVAR CLIENTE →"}
-          </Button>
-          <Button type="button" variant="outline" onClick={() => router.back()} className="font-mono">
+          </button>
+          <button
+            type="button"
+            onClick={() => router.back()}
+            className="border border-[#111]/20 text-[#111] font-mono text-xs px-6 py-3 hover:border-[#111] transition-colors"
+          >
             CANCELAR
-          </Button>
+          </button>
         </div>
       </form>
     </div>

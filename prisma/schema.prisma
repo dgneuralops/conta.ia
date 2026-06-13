@@ -60,6 +60,35 @@ model Fechamento {
   concluidoEm DateTime?
   cliente     Cliente          @relation(fields: [clienteId], references: [id])
   passos      PassoPipeline[]
+  documentos  Documento[]
+}
+
+model Documento {
+  id           String          @id @default(cuid())
+  nome         String
+  tipo         TipoDocumento   @default(OUTRO)
+  status       StatusDocumento @default(PENDENTE)
+  observacao   String?
+  fechamentoId String
+  criadoEm     DateTime        @default(now())
+  fechamento   Fechamento      @relation(fields: [fechamentoId], references: [id], onDelete: Cascade)
+}
+
+enum TipoDocumento {
+  EXTRATO_BANCARIO
+  NOTA_FISCAL_ENTRADA
+  NOTA_FISCAL_SAIDA
+  COMPROVANTE_DESPESA
+  FOLHA_PAGAMENTO
+  CONTRATO
+  DECLARACAO
+  OUTRO
+}
+
+enum StatusDocumento {
+  PENDENTE
+  RECEBIDO
+  ANALISADO
 }
 
 model PassoPipeline {

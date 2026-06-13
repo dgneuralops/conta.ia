@@ -1,14 +1,14 @@
 "use client"
 import { useEffect, useState, useCallback } from "react"
 import { PipelineStepper } from "@/components/fechamento/pipeline-stepper"
-import { Badge } from "@/components/ui/badge"
+import { AreaDocumentos } from "@/components/fechamento/area-documentos"
 import Link from "next/link"
 
-const STATUS_LABEL: Record<string, string> = {
-  PENDENTE: "Pendente",
-  EM_ANDAMENTO: "Em andamento",
-  CONCLUIDO: "Concluído",
-  COM_ERRO: "Com erro",
+const STATUS_STYLE: Record<string, string> = {
+  PENDENTE: "bg-amber-100 text-amber-800",
+  EM_ANDAMENTO: "bg-[#dce7dc] text-[#111]",
+  CONCLUIDO: "bg-[#111] text-white",
+  COM_ERRO: "bg-red-100 text-red-800",
 }
 
 export default function FechamentoDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -28,28 +28,36 @@ export default function FechamentoDetailPage({ params }: { params: Promise<{ id:
 
   useEffect(() => { carregar() }, [carregar])
 
-  if (!fechamento) return <div className="p-8 text-gray-500 font-mono text-sm">Carregando...</div>
+  if (!fechamento) return (
+    <div className="p-8 font-mono text-xs text-[#111]/30">/// carregando...</div>
+  )
 
   return (
     <div className="p-8 max-w-3xl">
-      <div className="mb-6">
-        <p className="font-mono text-sm text-gray-400 mb-1">/// pipeline de fechamento</p>
-        <h1 className="text-3xl font-black">{fechamento.cliente?.razaoSocial}</h1>
+      <Link href="/fechamento" className="font-mono text-xs text-[#111]/40 hover:text-[#111] mb-6 block">
+        ← VOLTAR
+      </Link>
+      <div className="mb-8">
+        <p className="font-mono text-xs text-[#111]/40 mb-1">/// pipeline de fechamento</p>
+        <h1 className="text-3xl font-black text-[#111]">{fechamento.cliente?.razaoSocial}</h1>
         <div className="flex items-center gap-3 mt-2">
-          <span className="font-mono text-sm text-gray-500">{fechamento.competencia}</span>
-          <Badge variant="outline" className="font-mono text-xs">
-            {STATUS_LABEL[fechamento.status] ?? fechamento.status}
-          </Badge>
+          <span className="font-mono text-xs text-[#111]/40">{fechamento.competencia}</span>
+          <span className={`font-mono text-xs px-2 py-0.5 ${STATUS_STYLE[fechamento.status] ?? "bg-gray-100"}`}>
+            {fechamento.status}
+          </span>
         </div>
       </div>
+      {/* Área de documentos — entre o header e o pipeline */}
+      <AreaDocumentos
+        fechamentoId={fechamento.id}
+        competencia={fechamento.competencia}
+      />
+
       <PipelineStepper
         fechamentoId={fechamento.id}
         passos={fechamento.passos ?? []}
         onAtualizar={carregar}
       />
-      <div className="mt-6">
-        <Link href="/fechamento" className="font-mono text-sm text-gray-500 hover:text-black">← Voltar</Link>
-      </div>
     </div>
   )
 }

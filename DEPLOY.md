@@ -74,7 +74,7 @@ brew services start postgresql@16
 
 # Subir servidor
 npm run dev
-# Acesse http://localhost:3001
+# Acesse http://localhost:3002
 ```
 
-Primeira conta: `http://localhost:3001/cadastro`
+Primeira conta: `http://localhost:3002/cadastro`

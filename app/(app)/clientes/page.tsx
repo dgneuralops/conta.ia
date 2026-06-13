@@ -1,9 +1,6 @@
 import { auth } from "@/lib/auth"
 import { db } from "@/lib/db"
 import Link from "next/link"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { Plus } from "lucide-react"
 
 const REGIME_LABEL: Record<string, string> = {
   SIMPLES_NACIONAL: "Simples",
@@ -24,24 +21,25 @@ export default async function ClientesPage() {
 
   return (
     <div className="p-8">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex items-end justify-between mb-8">
         <div>
-          <h1 className="text-3xl font-black">Clientes</h1>
-          <p className="text-gray-500 font-mono text-sm mt-1">/// {clientes.length} clientes ativos</p>
+          <h1 className="text-3xl font-black text-[#111]">Clientes</h1>
+          <p className="font-mono text-xs text-[#111]/40 mt-1">/// {clientes.length} clientes ativos</p>
         </div>
-        <Link href="/clientes/novo">
-          <Button className="bg-black text-white hover:bg-gray-800 font-mono">
-            <Plus size={16} className="mr-2" /> NOVO CLIENTE
-          </Button>
+        <Link
+          href="/clientes/novo"
+          className="bg-[#111] text-white font-mono text-xs font-bold px-5 py-3 hover:bg-[#333] transition-colors"
+        >
+          + NOVO CLIENTE
         </Link>
       </div>
 
-      <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
+      <div className="bg-white border border-[#111]/10 overflow-hidden">
         <table className="w-full">
-          <thead className="bg-black text-white">
+          <thead className="bg-[#111] text-white">
             <tr>
-              {["Razão Social", "CNPJ", "Regime", "Fechamentos", "Ação"].map((h) => (
-                <th key={h} className="text-left px-4 py-3 text-xs font-mono uppercase tracking-wider">
+              {["Razão Social", "CNPJ", "Regime", "Fechamentos", ""].map((h, i) => (
+                <th key={i} className="text-left px-4 py-3 font-mono text-xs uppercase tracking-wider">
                   {h}
                 </th>
               ))}
@@ -49,26 +47,26 @@ export default async function ClientesPage() {
           </thead>
           <tbody>
             {clientes.map((c) => (
-              <tr key={c.id} className="border-b border-gray-100 hover:bg-gray-50">
-                <td className="px-4 py-3 font-semibold">{c.razaoSocial}</td>
-                <td className="px-4 py-3 font-mono text-sm text-gray-500">{c.cnpj || "—"}</td>
+              <tr key={c.id} className="border-b border-[#111]/5 hover:bg-[#dce7dc]/30 transition-colors">
+                <td className="px-4 py-3 font-semibold text-[#111] text-sm">{c.razaoSocial}</td>
+                <td className="px-4 py-3 font-mono text-xs text-[#111]/50">{c.cnpj || "—"}</td>
                 <td className="px-4 py-3">
-                  <Badge variant="outline" className="font-mono text-xs">
+                  <span className="font-mono text-xs bg-[#dce7dc] text-[#111] px-2 py-0.5">
                     {REGIME_LABEL[c.regime]}
-                  </Badge>
+                  </span>
                 </td>
-                <td className="px-4 py-3 text-sm text-gray-500">{c._count.fechamentos}</td>
+                <td className="px-4 py-3 font-mono text-xs text-[#111]/50">{c._count.fechamentos}</td>
                 <td className="px-4 py-3">
-                  <Link href={`/clientes/${c.id}`} className="text-sm font-mono text-blue-600 hover:underline">
-                    Ver →
+                  <Link href={`/clientes/${c.id}`} className="font-mono text-xs text-[#111] hover:underline font-bold">
+                    VER →
                   </Link>
                 </td>
               </tr>
             ))}
             {clientes.length === 0 && (
               <tr>
-                <td colSpan={5} className="px-4 py-8 text-center text-gray-400 text-sm">
-                  Nenhum cliente cadastrado ainda.
+                <td colSpan={5} className="px-4 py-12 text-center font-mono text-xs text-[#111]/30">
+                  /// nenhum cliente cadastrado ainda
                 </td>
               </tr>
             )}
