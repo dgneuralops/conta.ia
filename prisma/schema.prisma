@@ -17,8 +17,8 @@ model Escritorio {
   trialEndsAt          DateTime?
   ativo                Boolean   @default(true)
   criadoEm             DateTime  @default(now())
-  usuarios             Usuario[]
   clientes             Cliente[]
+  usuarios             Usuario[]
 }
 
 model Usuario {
@@ -28,10 +28,10 @@ model Usuario {
   senha        String?
   papel        Papel      @default(CONTADOR)
   escritorioId String
-  escritorio   Escritorio @relation(fields: [escritorioId], references: [id])
   criadoEm     DateTime   @default(now())
   accounts     Account[]
   sessions     Session[]
+  escritorio   Escritorio @relation(fields: [escritorioId], references: [id])
 }
 
 model Cliente {
@@ -45,8 +45,8 @@ model Cliente {
   telefone     String?
   ativo        Boolean       @default(true)
   escritorioId String
-  escritorio   Escritorio    @relation(fields: [escritorioId], references: [id])
   criadoEm     DateTime      @default(now())
+  escritorio   Escritorio    @relation(fields: [escritorioId], references: [id])
   fechamentos  Fechamento[]
   funcionarios Funcionario[]
 }
@@ -56,10 +56,10 @@ model Fechamento {
   competencia String
   status      StatusFechamento @default(PENDENTE)
   clienteId   String
-  cliente     Cliente          @relation(fields: [clienteId], references: [id])
-  passos      PassoPipeline[]
   criadoEm    DateTime         @default(now())
   concluidoEm DateTime?
+  cliente     Cliente          @relation(fields: [clienteId], references: [id])
+  passos      PassoPipeline[]
 }
 
 model PassoPipeline {
@@ -72,9 +72,9 @@ model PassoPipeline {
   output       String?
   erro         String?
   fechamentoId String
-  fechamento   Fechamento  @relation(fields: [fechamentoId], references: [id])
   iniciadoEm   DateTime?
   concluidoEm  DateTime?
+  fechamento   Fechamento  @relation(fields: [fechamentoId], references: [id])
 }
 
 model Funcionario {
@@ -85,8 +85,8 @@ model Funcionario {
   salario      Float
   dataAdmissao DateTime
   clienteId    String
-  cliente      Cliente  @relation(fields: [clienteId], references: [id])
   criadoEm     DateTime @default(now())
+  cliente      Cliente  @relation(fields: [clienteId], references: [id])
 }
 
 model MensagemWhatsapp {
